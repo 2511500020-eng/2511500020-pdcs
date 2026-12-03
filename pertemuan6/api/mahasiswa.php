@@ -43,7 +43,7 @@ switch ($method) {
                 sendResponse(false, "Query gagal: " . mysqli_error($koneksi), null, 500);
             }
 
-            $data = mysqli_fetch_assoc($r);
+            $data = mysqli_fetch_all($r, MYSQLI_ASSOC);
 
             while ($row = mysqli_fetch_assoc($r)){
                 $data[] = $row;
